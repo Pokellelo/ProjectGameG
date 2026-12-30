@@ -3,20 +3,29 @@ extends KinematicBody2D
 signal health_changed(health, max_health)
 signal died
 
-export var ACCEL = 600
-export var MAX_SPEED = 500
-export var FRICTION = 500
+const Ghost = preload("res://Ghost.gd")
+
+export var ACCEL = 2600
+export var MAX_SPEED = 270
+export var FRICTION = 2200
+export var DASH_SPEED = 780
+export var DASH_TIME = 0.17
+export var DASH_RECHARGE = 1.3
 export var max_health = 5
 
 const INVULNERABLE_TIME = 1.0
-const KNOCKBACK = 220
+const KNOCKBACK = 320
 
 var velocity = Vector2.ZERO
 var health = 0
 var invulnerable_time = 0.0
 var facing = "down"
+var look = Vector2.DOWN
+var dash_time = 0.0
+var dash_wait = 0.0
 
 onready var spriteAnim = $AnimatedSprite
+onready var world = get_tree().get_nodes_in_group("World")[0]
 
 
 func _ready():
@@ -24,7 +33,11 @@ func _ready():
 
 
 func _physics_process(delta):
-	move_state(delta)
+	dash_wait -= delta
+	if dash_time > 0:
+		_dash(delta)
+	else:
+		move_state(delta)
 
 	# Parpadea mientras no puede recibir daño
 	invulnerable_time -= delta
@@ -38,12 +51,35 @@ func move_state(delta):
 	input_vector = input_vector.normalized()
 
 	if input_vector != Vector2.ZERO:
-		velocity = velocity.move_toward(input_vector * MAX_SPEED, ACCEL * delta)
+		look = input_vector
+		var speed = MAX_SPEED * world.team.move_speed() * world.groundSpeed(global_position)
+		velocity = velocity.move_toward(input_vector * speed, ACCEL * delta)
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, FRICTION * delta)
 
 	_animate(input_vector)
 	velocity = move_and_slide(velocity)
+
+	if Input.is_action_just_pressed("dash") and dash_wait <= 0:
+		dash_time = DASH_TIME
+		dash_wait = dash_recharge_time()
+		world.sfx.play("Dash")
+
+
+# Impulso corto en el que nada lo puede golpear
+func _dash(delta):
+	dash_time -= delta
+	velocity = look * DASH_SPEED
+	velocity = move_and_slide(velocity)
+	var ghost = Ghost.new()
+	get_parent().add_child(ghost)
+	ghost.setup(spriteAnim)
+	if dash_time <= 0:
+		velocity = velocity.limit_length(MAX_SPEED)
+
+
+func dash_recharge_time():
+	return DASH_RECHARGE * world.team.dash_recharge()
 
 
 func _animate(input_vector):
@@ -56,27 +92,39 @@ func _animate(input_vector):
 	spriteAnim.play(("walk_" if input_vector != Vector2.ZERO else "idle_") + facing)
 
 
+func get_center():
+	return global_position + Vector2(0, -30)
+
+
+func can_be_hit():
+	return invulnerable_time <= 0 and dash_time <= 0 and health > 0
+
+
 func take_hit(damage, from):
-	if invulnerable_time > 0:
+	if not can_be_hit():
 		return
-	invulnerable_time = INVULNERABLE_TIME
 	velocity = from.direction_to(global_position) * KNOCKBACK
+
+	# Las mascotas cercanas pueden parar el golpe
+	if randf() < world.team.guard_chance():
+		invulnerable_time = INVULNERABLE_TIME * 0.5
+		world.sfx.play("Block")
+		world.showText("Block!", Color("9fdcf0"), global_position + Vector2(0, -100))
+		return
+
+	invulnerable_time = INVULNERABLE_TIME
+	world.sfx.play("Hurt")
+	world.shake(7)
 	set_health(health - damage)
 	if health <= 0:
 		emit_signal("died")
 
 
 func heal(amount):
+	world.showText("+%d" % amount, Color("99e550"), global_position + Vector2(0, -100))
 	set_health(health + amount)
 
 
 func set_health(value):
 	health = int(clamp(value, 0, max_health))
 	emit_signal("health_changed", health, max_health)
-
-
-func respawn(pos):
-	global_position = pos
-	velocity = Vector2.ZERO
-	invulnerable_time = INVULNERABLE_TIME * 2
-	set_health(max_health)

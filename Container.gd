@@ -1,6 +1,6 @@
 extends Panel
 
-onready var world = get_tree().current_scene
+onready var world = get_tree().get_nodes_in_group("World")[0]
 onready var Sprites = [$Sprite, $Sprite2, $Sprite3, $Sprite4, $Sprite5]
 
 

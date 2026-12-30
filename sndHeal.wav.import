@@ -1,0 +1,23 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/sndHeal.wav-0ec1a5fc4b460d1653ce9a5253fc06a5.sample"
+
+[deps]
+
+source_file="res://sndHeal.wav"
+dest_files=[ "res://.import/sndHeal.wav-0ec1a5fc4b460d1653ce9a5253fc06a5.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

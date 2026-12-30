@@ -1,0 +1,10 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://stats.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+type = "Guardian"
+attack = 7.0
+defense = 5.0
+charm = 5.0

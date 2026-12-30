@@ -18,6 +18,7 @@
 resource_local_to_scene = true
 shader = ExtResource( 17 )
 shader_param/row = 0
+shader_param/rows = 3.0
 shader_param/palettes = ExtResource( 18 )
 
 [sub_resource type="AtlasTexture" id=125]
@@ -224,7 +225,7 @@ animations = [ {
 [sub_resource type="CircleShape2D" id=123]
 radius = 8.0
 
-[node name="Genebaz3" type="KinematicBody2D"]
+[node name="Genebaz3" type="KinematicBody2D" groups=["pets"]]
 position = Vector2( -40, 24 )
 scale = Vector2( 0.5, 0.5 )
 collision_layer = 8

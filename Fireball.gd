@@ -16,7 +16,9 @@ onready var sprite = $Sprite
 
 func _physics_process(delta):
 	if is_instance_valid(target) and target.is_in_group("enemies"):
-		direction = global_position.direction_to(target.get_center())
+		# Dobla cada vez mas fuerte, asi hace una curva pero nunca orbita
+		var wanted = global_position.direction_to(target.get_center())
+		direction = direction.linear_interpolate(wanted, min(1, (5 + time * 25) * delta)).normalized()
 	rotation = direction.angle()
 	position += direction * SPEED * delta
 

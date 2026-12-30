@@ -18,3 +18,5 @@ export(float) var freeze_time = 0.0
 export(int) var heal = 0
 export(Texture) var effect = null
 export(int) var effect_frames = 1
+export(float) var recharge = 0.0 # segundos hasta poder usarla otra vez
+export(int) var auto_enemies = 1 # enemigos cerca para usarla sin ordenes
