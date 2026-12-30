@@ -1,14 +1,12 @@
 extends Area2D
 
+
 func is_collidin():
-	var areas = get_overlapping_areas()
-	return areas.size() > 0
-	
+	return get_overlapping_areas().size() > 0
+
+
 func get_push_vector():
 	var areas = get_overlapping_areas()
-	var push_vector = Vector2.ZERO
-	if is_collidin():
-		var area =  areas[0]
-		push_vector = area.global_position.direction_to(global_position)
-		push_vector = push_vector.normalized()
-	return push_vector
+	if areas.empty():
+		return Vector2.ZERO
+	return areas[0].global_position.direction_to(global_position)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=38 format=2]
+[gd_scene load_steps=59 format=2]
 
 [ext_resource path="res://attack2.png" type="Texture" id=1]
 [ext_resource path="res://genebazBall.png" type="Texture" id=2]
@@ -8,9 +8,17 @@
 [ext_resource path="res://SelectionArea.tscn" type="PackedScene" id=9]
 [ext_resource path="res://InfoGeneba.tscn" type="PackedScene" id=10]
 [ext_resource path="res://attack1.png" type="Texture" id=13]
+[ext_resource path="res://SelectionMarker.png" type="Texture" id=14]
+[ext_resource path="res://attack3.png" type="Texture" id=15]
+[ext_resource path="res://attack4.png" type="Texture" id=16]
+[ext_resource path="res://petPalette.shader" type="Shader" id=17]
+[ext_resource path="res://petPalettes.png" type="Texture" id=18]
 
-[sub_resource type="CanvasItemMaterial" id=97]
+[sub_resource type="ShaderMaterial" id=97]
 resource_local_to_scene = true
+shader = ExtResource( 17 )
+shader_param/row = 0
+shader_param/palettes = ExtResource( 18 )
 
 [sub_resource type="AtlasTexture" id=125]
 atlas = ExtResource( 3 )
@@ -116,6 +124,70 @@ region = Rect2( 256, 0, 32, 32 )
 atlas = ExtResource( 13 )
 region = Rect2( 288, 0, 32, 32 )
 
+[sub_resource type="AtlasTexture" id=130]
+atlas = ExtResource( 15 )
+region = Rect2( 0, 0, 32, 32 )
+
+[sub_resource type="AtlasTexture" id=131]
+atlas = ExtResource( 15 )
+region = Rect2( 32, 0, 32, 32 )
+
+[sub_resource type="AtlasTexture" id=132]
+atlas = ExtResource( 15 )
+region = Rect2( 64, 0, 32, 32 )
+
+[sub_resource type="AtlasTexture" id=133]
+atlas = ExtResource( 15 )
+region = Rect2( 96, 0, 32, 32 )
+
+[sub_resource type="AtlasTexture" id=134]
+atlas = ExtResource( 15 )
+region = Rect2( 128, 0, 32, 32 )
+
+[sub_resource type="AtlasTexture" id=135]
+atlas = ExtResource( 15 )
+region = Rect2( 160, 0, 32, 32 )
+
+[sub_resource type="AtlasTexture" id=136]
+atlas = ExtResource( 15 )
+region = Rect2( 192, 0, 32, 32 )
+
+[sub_resource type="AtlasTexture" id=137]
+atlas = ExtResource( 15 )
+region = Rect2( 224, 0, 32, 32 )
+
+[sub_resource type="AtlasTexture" id=138]
+atlas = ExtResource( 16 )
+region = Rect2( 0, 0, 32, 32 )
+
+[sub_resource type="AtlasTexture" id=139]
+atlas = ExtResource( 16 )
+region = Rect2( 32, 0, 32, 32 )
+
+[sub_resource type="AtlasTexture" id=140]
+atlas = ExtResource( 16 )
+region = Rect2( 64, 0, 32, 32 )
+
+[sub_resource type="AtlasTexture" id=141]
+atlas = ExtResource( 16 )
+region = Rect2( 96, 0, 32, 32 )
+
+[sub_resource type="AtlasTexture" id=142]
+atlas = ExtResource( 16 )
+region = Rect2( 128, 0, 32, 32 )
+
+[sub_resource type="AtlasTexture" id=143]
+atlas = ExtResource( 16 )
+region = Rect2( 160, 0, 32, 32 )
+
+[sub_resource type="AtlasTexture" id=144]
+atlas = ExtResource( 16 )
+region = Rect2( 192, 0, 32, 32 )
+
+[sub_resource type="AtlasTexture" id=145]
+atlas = ExtResource( 16 )
+region = Rect2( 224, 0, 32, 32 )
+
 [sub_resource type="SpriteFrames" id=124]
 animations = [ {
 "frames": [ SubResource( 125 ), SubResource( 126 ), SubResource( 127 ), SubResource( 128 ) ],
@@ -137,6 +209,16 @@ animations = [ {
 "loop": true,
 "name": "GenebazDOS",
 "speed": 8.0
+}, {
+"frames": [ SubResource( 130 ), SubResource( 131 ), SubResource( 132 ), SubResource( 133 ), SubResource( 134 ), SubResource( 135 ), SubResource( 136 ), SubResource( 137 ) ],
+"loop": true,
+"name": "GenebazTRES",
+"speed": 8.0
+}, {
+"frames": [ SubResource( 138 ), SubResource( 139 ), SubResource( 140 ), SubResource( 141 ), SubResource( 142 ), SubResource( 143 ), SubResource( 144 ), SubResource( 145 ) ],
+"loop": true,
+"name": "GenebazCUATRO",
+"speed": 8.0
 } ]
 
 [sub_resource type="CircleShape2D" id=123]
@@ -145,13 +227,15 @@ radius = 8.0
 [node name="Genebaz3" type="KinematicBody2D"]
 position = Vector2( -40, 24 )
 scale = Vector2( 0.5, 0.5 )
-collision_mask = 2
+collision_layer = 8
+collision_mask = 0
 script = ExtResource( 6 )
 genebaz_pos = 3
 
 [node name="AnimatedSprite" type="AnimatedSprite" parent="."]
 material = SubResource( 97 )
-position = Vector2( -16, -16 )
+position = Vector2( -32, -32 )
+scale = Vector2( 2, 2 )
 frames = SubResource( 124 )
 animation = "Wait"
 centered = false
@@ -160,22 +244,16 @@ centered = false
 shape = SubResource( 123 )
 
 [node name="SelectionArea" parent="." instance=ExtResource( 9 )]
+scale = Vector2( 2, 2 )
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="SelectionArea"]
 shape = SubResource( 123 )
 
-[node name="Label" type="Label" parent="."]
+[node name="SelectionMarker" type="Sprite" parent="."]
 visible = false
-margin_left = -16.0
-margin_top = -24.0
-margin_right = 8.0
-margin_bottom = -10.0
-text = "Sel"
-align = 3
-clip_text = true
-__meta__ = {
-"_edit_use_anchors_": false
-}
+position = Vector2( 0, -36 )
+scale = Vector2( 2, 2 )
+texture = ExtResource( 14 )
 
 [node name="SoftCollision" parent="." instance=ExtResource( 8 )]
 

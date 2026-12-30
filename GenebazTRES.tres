@@ -1,11 +1,19 @@
-[gd_resource type="Resource" load_steps=2 format=2]
+[gd_resource type="Resource" load_steps=4 format=2]
 
 [ext_resource path="res://stats.gd" type="Script" id=1]
+[ext_resource path="res://IconAttack3.png" type="Texture" id=2]
+[ext_resource path="res://frost.png" type="Texture" id=3]
 
 [resource]
 script = ExtResource( 1 )
 type = "GenebazTRES"
+icon = ExtResource( 2 )
 attack = 6.0
 defense = 10.0
 charm = 2.0
 cooldown = 1.0
+hit_frame = 5
+reach = 75.0
+freeze_time = 3.0
+effect_frames = 6
+effect = ExtResource( 3 )
